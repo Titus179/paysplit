@@ -1,18 +1,35 @@
 
+import { Button } from "@/components/ui/button";
+
 export default function Home() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center bg-white p-8">
-      <h1 className="text-5xl font-bold text-slate-900">
-        PaySplit
-      </h1>
+    <main className="flex min-h-screen items-center justify-center bg-page p-6 text-ink">
+      <section className="w-full max-w-xl rounded-card border border-outline bg-surface p-8">
+        <p className="mb-2 text-sm font-medium text-brand-action">
+          PaySplit
+        </p>
 
-      <p className="mt-4 text-lg text-slate-500">
-        Your salary. Your rules. Your financial future.
-      </p>
+        <h1 className="text-3xl font-bold">
+          Design System
+        </h1>
 
-      <span className="mt-6 rounded-full bg-green-100 px-4 py-2 text-sm font-medium text-green-700">
-        Development environment ready
-      </span>
+        <p className="mt-3 text-ink-muted">
+          Reusable components for a consistent financial
+          management experience.
+        </p>
+
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Button>Primary Button</Button>
+
+          <Button variant="secondary">
+            Secondary Button
+          </Button>
+
+          <Button disabled>
+            Disabled Button
+          </Button>
+        </div>
+      </section>
     </main>
   );
 }

@@ -24,3 +24,33 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* PaySplit design tokens */
+
+@theme {
+  /* Brand colours */
+  --color-brand: #33A7F5;
+  --color-brand-action: #09679E;
+  --color-brand-hover: #075480;
+
+  /* Backgrounds and surfaces */
+  --color-page: #FBFDFF;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #F9F9F9;
+
+  /* Text */
+  --color-ink: #171918;
+  --color-ink-muted: #555653;
+
+  /* Borders */
+  --color-outline: #E4E4E4;
+
+  /* Status colours */
+  --color-success: #11B01E;
+  --color-danger: #E65D48;
+
+  /* Border radius */
+  --radius-control: 12px;
+  --radius-card: 24px;
+}
+
