@@ -662,3 +662,111 @@ A successfully rendered application does not necessarily mean that its source co
 
 An exit code of 0 indicates successful command execution. A command can complete successfully without displaying a message.
 
+## Reusable Form Components and Component Composition
+
+**Date:** December 9, 2026
+
+### Objective
+
+Establish reusable form controls and content containers for PaySplit's authentication and financial management interfaces.
+
+### Files created or modified
+
+| File | Purpose |
+|---|---|
+| `src/components/ui/input.tsx` | Reusable input control |
+| `src/components/ui/form-field.tsx` | Accessible labels, descriptions and error messages |
+| `src/components/ui/card.tsx` | Reusable content container |
+| `src/app/page.tsx` | Component verification playground |
+
+### Concepts learned
+
+- Type inheritance and native HTML attributes
+- Controlled and uncontrolled inputs
+- ReactNode and component composition
+- Conditional rendering
+- Semantic HTML
+- ARIA accessibility attributes
+- Native input validation
+- Focus, disabled and invalid states
+- Separation of presentation and business logic
+
+### Verification results
+
+All ten component verification tests passed:
+
+- Successful rendering of reusable components
+- Text input functionality
+- Password masking
+- Label-to-input association
+- Invalid input presentation
+- Disabled input behaviour
+- Keyboard navigation
+- Responsive layout
+- ESLint verification
+- TypeScript verification with exit code 0
+
+### Engineering decisions
+
+- Extend native HTML attributes instead of redefining standard properties.
+- Separate input presentation from validation logic.
+- Use component composition to build accessible forms.
+- Reuse centralized design tokens.
+- Introduce components incrementally according to application requirements.
+
+### Limitations
+
+The component playground does not implement actual form submission, dynamic validation or authentication.
+
+### Key takeaway
+
+Reusable components reduce duplication, improve maintainability and establish consistent behaviour throughout an application. Component composition allows developers to build complex interfaces from smaller, independently testable pieces.
+
+## Database Foundation and User Profiles
+
+### Objective
+
+Establish the first permanent database table and configure user-specific access controls.
+
+### Implementation
+
+- Created a version-controlled SQL migration.
+- Created the public.profiles table.
+- Established a foreign key relationship with auth.users.
+- Enabled Row Level Security.
+- Configured explicit database permissions.
+- Created profile read and update policies.
+- Created automatic profile creation and timestamp update triggers.
+
+### Concepts learned
+
+- Relational databases
+- Database normalization
+- Primary and foreign keys
+- UUID identifiers
+- SQL constraints
+- Database migrations
+- Database transactions
+- Authentication and authorization
+- Row Level Security
+- Database triggers
+- Security definer functions
+- Principle of least privilege
+- Idempotency
+- Integer-based monetary storage
+
+### Error encountered
+
+PostgreSQL returned ERROR 42P07: relation "profiles" already exists.
+
+The existing database configuration was inspected using read-only verification queries instead of deleting or recreating the table.
+
+### Verification
+
+All seven database configuration checks returned true.
+
+The expected table, columns, policies and triggers exist. Actual authentication and cross-user authorization behaviour remain to be tested.
+
+### Key takeaway
+
+Database security must be enforced at the database level, not solely through the user interface. Permanent database changes should be version-controlled, and existing database structures should be inspected before migrations are repeated.
